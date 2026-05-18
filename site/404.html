@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>404 — Страница не найдена | ReDIzayn Tajikistan</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#9b30ff">
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center;cursor:default;}
+.err-wrap{position:relative;z-index:2;max-width:520px;}
+.err-bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.err-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(155,48,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(155,48,255,.06) 1px,transparent 1px);background-size:60px 60px;animation:gMove 20s linear infinite;}
+@keyframes gMove{from{background-position:0 0}to{background-position:60px 60px}}
+.err-glow{position:absolute;border-radius:50%;filter:blur(120px);}
+.eg1{width:500px;height:500px;background:rgba(155,48,255,.18);top:-200px;left:50%;transform:translateX(-50%);}
+.eg2{width:300px;height:300px;background:rgba(59,0,255,.15);bottom:-50px;right:-100px;}
+.err-code{font-family:'Oswald',sans-serif;font-size:clamp(6rem,18vw,12rem);font-weight:700;line-height:1;background:linear-gradient(135deg,var(--m),var(--p),var(--b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;animation:fade .8s ease both;}
+.err-title{font-family:'Oswald',sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:600;color:#fff;margin-bottom:1rem;animation:fade .8s .1s ease both;}
+.err-desc{color:var(--mu);font-size:1rem;line-height:1.7;margin-bottom:2.5rem;animation:fade .8s .2s ease both;}
+.err-acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fade .8s .3s ease both;}
+.err-links{margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;animation:fade .8s .4s ease both;}
+.err-link{display:block;text-decoration:none;padding:1rem .8rem;border:1px solid rgba(155,48,255,.15);border-radius:8px;background:rgba(155,48,255,.04);transition:all .3s;}
+.err-link:hover{border-color:rgba(155,48,255,.4);background:rgba(155,48,255,.08);transform:translateY(-2px);}
+.err-link-i{font-size:1.5rem;margin-bottom:.3rem;}
+.err-link-t{font-size:.78rem;color:var(--tx);font-weight:600;}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:580px){.err-links{grid-template-columns:1fr 1fr;}body{cursor:default;}}
+</style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+</head>
+<body>
+<div class="err-bg"><div class="err-grid"></div><div class="err-glow eg1"></div><div class="err-glow eg2"></div></div>
+<div class="err-wrap">
+  <div class="err-code">404</div>
+  <div class="err-title">Страница не найдена</div>
+  <p class="err-desc">Похоже, страница, которую вы ищете, была перемещена, удалена или никогда не существовала. Но не переживайте — вернёмся на главную!</p>
+  <div class="err-acts">
+    <a href="/" class="btn-p" style="cursor:pointer">🏠 На главную</a>
+    <a href="kontakty.html" class="btn-o" style="cursor:pointer">📞 Связаться</a>
+  </div>
+  <div class="err-links">
+    <a href="uslugi.html" class="err-link"><div class="err-link-i">🛠</div><div class="err-link-t">Услуги</div></a>
+    <a href="portfolio.html" class="err-link"><div class="err-link-i">🖼</div><div class="err-link-t">Портфолио</div></a>
+    <a href="tseny.html" class="err-link"><div class="err-link-i">💰</div><div class="err-link-t">Цены</div></a>
+  </div>
+</div>
+</body>
+</html>

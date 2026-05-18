@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Панель управления — ReDIzayn</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#9b30ff">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#9b30ff;--m:#cc00ff;--b:#3b00ff;--y:#ffcc00;--dk:#050508;--dk2:#0a0a14;--dk3:#0f0f1e;--card:#12121f;--bd:rgba(155,48,255,.18);--tx:#e8e0ff;--mu:#7a7a9a;--ok:#00cc66;--er:#ff4444;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:'Exo 2',sans-serif;background:var(--dk);color:var(--tx);overflow:hidden;}
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-thumb{background:rgba(155,48,255,.25);border-radius:2px;}
+
+/* LOGIN */
+#login{position:fixed;inset:0;background:var(--dk);z-index:9999;display:flex;align-items:center;justify-content:center;}
+#login.hide{display:none;}
+.lb{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(155,48,255,.12),transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(59,0,255,.1),transparent 60%);}
+.lbox{position:relative;z-index:1;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:3rem 2.5rem;width:100%;max-width:400px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.ll{font-family:'Oswald',sans-serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--m),var(--p),var(--b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ls{color:var(--mu);font-size:.8rem;margin:.3rem 0 2rem;letter-spacing:.08em;text-transform:uppercase;}
+.lf{position:relative;margin-bottom:.9rem;}
+.lf input{width:100%;background:rgba(5,5,8,.8);border:1px solid var(--bd);border-radius:8px;padding:.85rem 1rem .85rem 2.8rem;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.95rem;outline:none;transition:border-color .3s;}
+.lf input:focus{border-color:var(--p);}
+.li{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);}
+.lbtn{width:100%;padding:.95rem;border-radius:8px;border:none;background:linear-gradient(135deg,var(--m),var(--b));color:#fff;font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s;margin-top:.5rem;}
+.lbtn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(155,48,255,.5);}
+.lerr{color:var(--er);font-size:.8rem;margin-top:.7rem;display:none;}.lerr.show{display:block;}
+.lhint{margin-top:1rem;font-size:.72rem;color:var(--mu);background:rgba(155,48,255,.06);border:1px solid var(--bd);border-radius:6px;padding:.6rem;}
+
+/* APP */
+#app{height:100vh;display:none;grid-template-columns:230px 1fr;grid-template-rows:52px 1fr;}
+#app.on{display:grid;}
+
+/* TOPBAR */
+.tb{grid-column:1/-1;background:var(--dk2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 1.2rem;gap:.5rem;z-index:100;}
+.tbl{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;background:linear-gradient(90deg,var(--m),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-right:.5rem;}
+.tbs{width:1px;height:24px;background:var(--bd);margin:0 .2rem;}
+.tbu{font-size:.76rem;color:var(--mu);}
+.tbr{display:flex;align-items:center;gap:.5rem;margin-left:auto;}
+.tbb{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .85rem;border-radius:6px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .25s;white-space:nowrap;text-decoration:none;}
+.tbb:hover{border-color:var(--p);color:#fff;background:rgba(155,48,255,.07);}
+.tbb.pr{background:linear-gradient(135deg,var(--m),var(--b));border-color:transparent;}
+.tbb.pr:hover{box-shadow:0 5px 20px rgba(155,48,255,.5);transform:translateY(-1px);}
+.tbb.dr{border-color:rgba(255,68,68,.25);color:var(--er);}
+.tbb.dr:hover{background:rgba(255,68,68,.08);}
+.sf{display:none;align-items:center;gap:.4rem;font-size:.74rem;color:var(--ok);padding:.3rem .7rem;border-radius:5px;background:rgba(0,204,102,.08);border:1px solid rgba(0,204,102,.2);}
+.sf.show{display:flex;animation:sfIn .3s ease;}
+@keyframes sfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* SIDEBAR */
+.sb{background:var(--dk2);border-right:1px solid var(--bd);overflow-y:auto;padding:.6rem 0 2rem;}
+.sbl{padding:.6rem .8rem .2rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(122,122,154,.5);}
+.ni{display:flex;align-items:center;gap:.65rem;padding:.58rem .9rem;margin:.08rem .45rem;border-radius:7px;cursor:pointer;font-size:.83rem;font-weight:600;color:var(--mu);transition:all .22s;border:1px solid transparent;user-select:none;}
+.ni:hover{color:var(--tx);background:rgba(155,48,255,.07);}
+.ni.ac{color:#fff;background:linear-gradient(135deg,rgba(204,0,255,.13),rgba(59,0,255,.1));border-color:rgba(155,48,255,.22);}
+.ni-i{width:18px;text-align:center;font-size:.95rem;flex-shrink:0;}
+.ni-c{margin-left:auto;background:rgba(155,48,255,.22);color:var(--p);font-size:.6rem;font-weight:700;padding:.1rem .4rem;border-radius:10px;min-width:18px;text-align:center;}
+.ni-n{margin-left:auto;background:var(--er);color:#fff;font-size:.6rem;font-weight:700;padding:.1rem .4rem;border-radius:10px;min-width:18px;text-align:center;}
+
+/* MAIN */
+.ma{overflow-y:auto;background:var(--dk3);padding:1.4rem;}
+.pn{display:none;}.pn.ac{display:block;}
+.ph{margin-bottom:1.3rem;padding-bottom:.9rem;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.pt{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.5rem;}
+.pd{color:var(--mu);font-size:.81rem;margin-top:.25rem;}
+
+/* CARDS */
+.ec{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .3s;}
+.ec:hover{border-color:rgba(155,48,255,.25);}
+.ech{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid rgba(155,48,255,.08);}
+.ect{font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.45rem;}
+.eca{display:flex;gap:.35rem;flex-shrink:0;}
+
+/* FORM */
+.fg{margin-bottom:.8rem;}.fl{display:block;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin-bottom:.35rem;}
+.fi,.ft,.fsel{width:100%;background:rgba(5,5,8,.65);border:1px solid var(--bd);border-radius:6px;padding:.62rem .85rem;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.86rem;outline:none;transition:border-color .3s;}
+.fi:focus,.ft:focus,.fsel:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(155,48,255,.08);}
+.ft{resize:vertical;min-height:78px;line-height:1.5;}.fsel option{background:var(--dk);}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:6px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .22s;}
+.btn:hover{border-color:var(--p);color:#fff;background:rgba(155,48,255,.06);}
+.btn-sm{padding:.28rem .6rem;font-size:.7rem;}
+.btn-g{background:linear-gradient(135deg,var(--m),var(--b));border-color:transparent;color:#fff;}
+.btn-g:hover{box-shadow:0 4px 14px rgba(155,48,255,.4);transform:translateY(-1px);}
+.btn-d{border-color:rgba(255,68,68,.25);color:var(--er);}
+.btn-d:hover{background:rgba(255,68,68,.08);}
+.btn-ok{border-color:rgba(0,204,102,.25);color:var(--ok);}
+.btn-ok:hover{background:rgba(0,204,102,.08);}
+.btn-add{width:100%;justify-content:center;border-style:dashed;margin-top:.5rem;padding:.6rem;color:var(--mu);}
+.btn-add:hover{color:#fff;border-color:var(--p);}
+
+/* LIST ITEMS */
+.li{background:rgba(5,5,8,.45);border:1px solid rgba(155,48,255,.1);border-radius:8px;padding:.75rem .9rem;margin-bottom:.55rem;transition:border-color .25s;}
+.li.dragging{opacity:.45;border-color:var(--p);}
+.li.drag-over{border-color:var(--m);background:rgba(204,0,255,.05);}
+.li-h{display:flex;align-items:center;gap:.7rem;}
+.li-d{color:rgba(122,122,154,.4);cursor:grab;flex-shrink:0;user-select:none;}
+.li-d:hover{color:var(--mu);}
+.li-n{font-weight:600;font-size:.86rem;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.li-a{display:flex;gap:.3rem;flex-shrink:0;}
+.li-b{margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(155,48,255,.08);display:none;}
+.li-b.open{display:block;}
+
+/* TOGGLE */
+.tog-w{display:flex;align-items:center;gap:.7rem;}
+.tog{position:relative;width:42px;height:22px;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;}
+.tog-s{position:absolute;inset:0;background:rgba(155,48,255,.15);border-radius:11px;cursor:pointer;transition:.3s;border:1px solid var(--bd);}
+.tog-s::before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:var(--mu);border-radius:50%;transition:.3s;}
+input:checked+.tog-s{background:linear-gradient(135deg,var(--m),var(--b));border-color:transparent;}
+input:checked+.tog-s::before{transform:translateX(20px);background:#fff;}
+.tog-l{font-size:.83rem;color:var(--tx);}
+
+/* TAG INPUT */
+.tag-w{display:flex;gap:.4rem;flex-wrap:wrap;background:rgba(5,5,8,.65);border:1px solid var(--bd);border-radius:6px;padding:.45rem .65rem;min-height:38px;align-items:center;cursor:text;transition:border-color .3s;}
+.tag-w:focus-within{border-color:var(--p);}
+.chip{display:inline-flex;align-items:center;gap:.3rem;background:rgba(155,48,255,.14);border:1px solid rgba(155,48,255,.25);border-radius:4px;padding:.12rem .45rem;font-size:.72rem;color:var(--p);font-weight:700;}
+.chip button{background:none;border:none;color:var(--mu);cursor:pointer;font-size:.85rem;line-height:1;padding:0;}
+.chip button:hover{color:var(--er);}
+.tag-in{background:transparent;border:none;outline:none;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.8rem;min-width:70px;flex:1;}
+
+/* STARS */
+.stars{display:flex;gap:.2rem;}
+.star{background:none;border:none;font-size:1.15rem;cursor:pointer;color:rgba(122,122,154,.3);transition:color .2s;}
+.star.on{color:var(--y);}
+
+/* DASHBOARD */
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem;}
+.dc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem;text-align:center;transition:all .3s;cursor:pointer;}
+.dc:hover{border-color:rgba(155,48,255,.3);transform:translateY(-2px);}
+.dc-n{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--m),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dc-n.red{background:linear-gradient(135deg,var(--er),#ff8800);-webkit-background-clip:text;background-clip:text;}
+.dc-l{color:var(--mu);font-size:.72rem;margin-top:.2rem;}
+.qlg{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;}
+.ql{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:.9rem 1rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:.7rem;}
+.ql:hover{border-color:var(--p);background:rgba(155,48,255,.06);transform:translateY(-1px);}
+.ql-i{font-size:1.3rem;flex-shrink:0;}.ql-t{font-weight:600;font-size:.84rem;color:#fff;}.ql-d{font-size:.72rem;color:var(--mu);margin-top:.1rem;}
+.ai{background:rgba(155,48,255,.08);border:1px solid rgba(155,48,255,.18);color:var(--p);padding:.65rem .9rem;border-radius:6px;font-size:.8rem;margin-bottom:.8rem;display:flex;align-items:flex-start;gap:.5rem;}
+
+/* SUBMISSIONS */
+.sub-tb{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;}
+.sub-s{flex:1;min-width:180px;background:rgba(5,5,8,.65);border:1px solid var(--bd);border-radius:6px;padding:.55rem .9rem;color:var(--tx);font-family:'Exo 2',sans-serif;font-size:.84rem;outline:none;transition:border-color .3s;}
+.sub-s:focus{border-color:var(--p);}
+.sflt{display:flex;gap:.4rem;flex-wrap:wrap;}
+.sf-btn{padding:.4rem .9rem;border-radius:5px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-family:'Exo 2',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .25s;}
+.sf-btn.ac,.sf-btn:hover{background:linear-gradient(135deg,var(--m),var(--b));border-color:transparent;color:#fff;}
+.sub-table{width:100%;border-collapse:collapse;}
+.sub-table th{text-align:left;padding:.6rem .9rem;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--bd);}
+.sub-table td{padding:.75rem .9rem;font-size:.83rem;border-bottom:1px solid rgba(155,48,255,.06);vertical-align:top;}
+.sub-table tr:hover td{background:rgba(155,48,255,.04);}
+.sn{font-weight:600;color:#fff;}.sp{font-size:.76rem;color:var(--p);}
+.sc-co{font-size:.74rem;color:var(--mu);}
+.sv{font-size:.72rem;background:rgba(155,48,255,.1);border:1px solid rgba(155,48,255,.2);color:var(--p);padding:.15rem .5rem;border-radius:3px;display:inline-block;margin-top:.2rem;}
+.sm{color:var(--mu);font-size:.8rem;line-height:1.5;max-width:240px;}
+.sd{font-size:.72rem;color:var(--mu);white-space:nowrap;}
+.ss{display:inline-flex;align-items:center;padding:.2rem .6rem;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border:none;font-family:'Exo 2',sans-serif;transition:all .25s;}
+.ss-new{background:rgba(255,68,68,.15);color:var(--er);border:1px solid rgba(255,68,68,.25);}
+.ss-read{background:rgba(255,204,0,.12);color:var(--y);border:1px solid rgba(255,204,0,.25);}
+.ss-done{background:rgba(0,204,102,.12);color:var(--ok);border:1px solid rgba(0,204,102,.25);}
+.sub-empty{text-align:center;padding:3rem;color:var(--mu);}
+
+/* PAGE BUILDER */
+.page-cards{display:flex;flex-direction:column;gap:.8rem;}
+.page-card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:all .3s;}
+.page-card:hover{border-color:rgba(155,48,255,.3);}
+.pc-icon{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--m),var(--b));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.pc-info{flex:1;min-width:0;}
+.pc-title{font-weight:700;color:#fff;font-size:.9rem;margin-bottom:.15rem;}
+.pc-meta{font-size:.74rem;color:var(--mu);}
+.pc-acts{display:flex;gap:.4rem;flex-shrink:0;}
+.sec-builder{border:1px solid rgba(155,48,255,.15);border-radius:10px;overflow:hidden;margin-bottom:.6rem;}
+.sec-hd{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:rgba(155,48,255,.06);cursor:pointer;user-select:none;}
+.sec-ico{font-size:1.2rem;flex-shrink:0;}
+.sec-type{font-weight:600;font-size:.86rem;color:#fff;flex:1;}
+.sec-acts{display:flex;gap:.3rem;margin-left:auto;}
+.sec-bd{padding:1rem;border-top:1px solid rgba(155,48,255,.08);display:none;}
+.sec-bd.open{display:block;}
+.sec-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem;}
+.sec-type-btn{background:rgba(155,48,255,.07);border:1px solid rgba(155,48,255,.15);border-radius:7px;padding:.7rem .5rem;text-align:center;cursor:pointer;transition:all .25s;}
+.sec-type-btn:hover{border-color:var(--p);background:rgba(155,48,255,.14);}
+.sec-type-btn .stb-i{font-size:1.4rem;margin-bottom:.3rem;}
+.sec-type-btn .stb-l{font-size:.7rem;color:var(--mu);font-weight:600;}
+.dz{border:2px dashed rgba(155,48,255,.25);border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .3s;}
+.dz:hover,.dz.on{border-color:var(--p);background:rgba(155,48,255,.05);}
+.dz p{color:var(--mu);font-size:.83rem;margin-top:.4rem;}
+
+/* PAGE PREVIEW BADGE */
+.slug-preview{font-family:monospace;font-size:.76rem;color:var(--p);background:rgba(155,48,255,.1);border:1px solid rgba(155,48,255,.2);border-radius:4px;padding:.2rem .5rem;margin-left:.4rem;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lb"></div>
+  <div class="lbox">
+    <img src="logo-r.jpg" alt="ReDIzayn" style="width:80px;height:80px;border-radius:14px;margin-bottom:.8rem;box-shadow:0 6px 25px rgba(155,48,255,.4)">
+    <div class="ll">ReDIzayn</div>
+    <div class="ls">⚙️ Панель управления</div>
+    <div class="lf"><span class="li">👤</span><input type="text" id="lu" placeholder="Логин" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="lf"><span class="li">🔑</span><input type="password" id="lp" placeholder="Пароль" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="lbtn" id="lbtn" onclick="doLogin()">Войти →</button>
+    <div class="lerr" id="lerr">❌ Неверный логин или пароль</div>
+    <div class="lhint">По умолчанию: <b>admin</b> / <b>redizayn2025</b></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="tb">
+    <img src="logo-r.jpg" alt="" style="width:26px;height:26px;border-radius:5px;margin-right:.4rem"><div class="tbl">ReDIzayn Admin</div><div class="tbs"></div>
+    <div class="tbu">👤 <span id="tbu">admin</span></div>
+    <div style="margin-left:.5rem;font-size:.72rem;color:rgba(122,122,154,.5)"><span style="background:rgba(155,48,255,.1);border:1px solid var(--bd);border-radius:3px;padding:.1rem .3rem;font-size:.65rem">Ctrl+S</span> сохранить</div>
+    <div class="tbr">
+      <div class="sf" id="sf">✅ Сохранено</div>
+      <button class="tbb" onclick="doExport()">📤 Экспорт</button>
+      <button class="tbb" onclick="document.getElementById('imp').click()">📥 Импорт</button>
+      <input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(this)">
+      <a href="index.html" class="tbb" target="_blank">👁 Сайт</a>
+      <button class="tbb pr" onclick="saveAll()">💾 Сохранить всё</button>
+      <button class="tbb dr" onclick="doLogout()">Выйти</button>
+    </div>
+  </div>
+
+  <aside class="sb">
+    <div class="sbl">Обзор</div>
+    <div class="ni ac" data-p="p-dash" onclick="go(this)"><span class="ni-i">📊</span> Дашборд</div>
+    <div class="ni" data-p="p-sub" onclick="go(this)"><span class="ni-i">📬</span> Заявки <span class="ni-n" id="cnt-new">0</span></div>
+    <div class="sbl">Контент сайта</div>
+    <div class="ni" data-p="p-hero" onclick="go(this)"><span class="ni-i">🦸</span> Hero</div>
+    <div class="ni" data-p="p-ticker" onclick="go(this)"><span class="ni-i">📢</span> Бегущая строка</div>
+    <div class="ni" data-p="p-svc" onclick="go(this)"><span class="ni-i">🛠</span> Услуги <span class="ni-c" id="cnt-svc">0</span></div>
+    <div class="ni" data-p="p-proc" onclick="go(this)"><span class="ni-i">📋</span> Процесс</div>
+    <div class="ni" data-p="p-port" onclick="go(this)"><span class="ni-i">🖼</span> Портфолио <span class="ni-c" id="cnt-port">0</span></div>
+    <div class="ni" data-p="p-why" onclick="go(this)"><span class="ni-i">⭐</span> Почему мы</div>
+    <div class="ni" data-p="p-team" onclick="go(this)"><span class="ni-i">👥</span> Команда</div>
+    <div class="ni" data-p="p-price" onclick="go(this)"><span class="ni-i">💰</span> Тарифы <span class="ni-c" id="cnt-price">0</span></div>
+    <div class="ni" data-p="p-test" onclick="go(this)"><span class="ni-i">💬</span> Отзывы <span class="ni-c" id="cnt-test">0</span></div>
+    <div class="ni" data-p="p-faq" onclick="go(this)"><span class="ni-i">❓</span> FAQ</div>
+    <div class="ni" data-p="p-con" onclick="go(this)"><span class="ni-i">📞</span> Контакты</div>
+    <div class="ni" data-p="p-foot" onclick="go(this)"><span class="ni-i">🦶</span> Футер</div>
+    <div class="sbl">Страницы</div>
+    <div class="ni" data-p="p-pages" onclick="go(this)"><span class="ni-i">📄</span> Конструктор страниц <span class="ni-c" id="cnt-pages">0</span></div>
+    <div class="sbl">Система</div>
+    <div class="ni" data-p="p-set" onclick="go(this)"><span class="ni-i">⚙️</span> Настройки</div>
+    <div class="ni" data-p="p-bak" onclick="go(this)"><span class="ni-i">💾</span> Бэкап</div>
+  </aside>
+
+  <main class="ma" id="ma">
+
+    <!-- DASHBOARD -->
+    <div class="pn ac" id="p-dash">
+      <div class="ph"><div><div class="pt">📊 Дашборд</div><div class="pd">Обзор сайта и заявок</div></div></div>
+      <div class="dg" id="dg"></div>
+      <div class="ec"><div class="ech"><div class="ect">⚡ Быстрый переход</div></div><div class="qlg" id="qlg"></div></div>
+      <div class="ai">💡 <b>Ctrl+S</b> — сохранить все изменения в базу данных (localStorage). Данные сразу применяются на всех страницах сайта.</div>
+    </div>
+
+    <!-- SUBMISSIONS -->
+    <div class="pn" id="p-sub">
+      <div class="ph"><div><div class="pt">📬 Заявки с сайта</div><div class="pd">Обращения через форму контакта</div></div><button class="btn btn-g" onclick="loadSubs()">🔄 Обновить</button></div>
+      <div class="ec">
+        <div class="sub-tb">
+          <input class="sub-s" id="sub-q" placeholder="🔍 Поиск..." oninput="debS(this.value)">
+          <div class="sflt">
+            <button class="sf-btn ac" onclick="sflt(this,'')">Все</button>
+            <button class="sf-btn" onclick="sflt(this,'new')">🔴 Новые</button>
+            <button class="sf-btn" onclick="sflt(this,'read')">🟡 Прочитано</button>
+            <button class="sf-btn" onclick="sflt(this,'done')">🟢 Выполнено</button>
+          </div>
+        </div>
+        <div id="sub-wrap"><div class="sub-empty">Загрузка...</div></div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="pn" id="p-hero">
+      <div class="ph"><div><div class="pt">🦸 Hero Секция</div><div class="pd">Главный экран сайта</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">🏷 Бейдж</div></div><div class="fg"><label class="fl">Текст бейджа</label><input class="fi" id="h-badge" oninput="ls()"></div></div>
+      <div class="ec"><div class="ech"><div class="ect">📝 Заголовок (3 строки)</div></div>
+        <div class="fg"><label class="fl">Строка 1 — белая</label><input class="fi" id="h-l1" oninput="ls()"></div>
+        <div class="fg"><label class="fl">Строка 2 — фиолетовый градиент</label><input class="fi" id="h-l2" oninput="ls()"></div>
+        <div class="fg"><label class="fl">Строка 3 — золотой градиент</label><input class="fi" id="h-l3" oninput="ls()"></div>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">📄 Подзаголовок</div></div><div class="fg"><label class="fl">HTML разрешён (&lt;b&gt;жирный&lt;/b&gt;)</label><textarea class="ft" id="h-sub" oninput="ls()"></textarea></div></div>
+      <div class="ec"><div class="ech"><div class="ect">🔘 Кнопки</div></div>
+        <div class="fr2"><div class="fg"><label class="fl">Кнопка 1 (основная)</label><input class="fi" id="h-b1" oninput="ls()"></div><div class="fg"><label class="fl">Кнопка 2 (контурная)</label><input class="fi" id="h-b2" oninput="ls()"></div></div>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">📊 Статистика</div></div>
+        <div class="fr3"><div class="fg"><label class="fl">Число 1</label><input class="fi" id="h-s1n" oninput="ls()"></div><div class="fg"><label class="fl">Число 2</label><input class="fi" id="h-s2n" oninput="ls()"></div><div class="fg"><label class="fl">Число 3</label><input class="fi" id="h-s3n" oninput="ls()"></div></div>
+        <div class="fr3"><div class="fg"><label class="fl">Подпись 1</label><input class="fi" id="h-s1l" oninput="ls()"></div><div class="fg"><label class="fl">Подпись 2</label><input class="fi" id="h-s2l" oninput="ls()"></div><div class="fg"><label class="fl">Подпись 3</label><input class="fi" id="h-s3l" oninput="ls()"></div></div>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="pn" id="p-ticker">
+      <div class="ph"><div><div class="pt">📢 Бегущая строка</div><div class="pd">Слова в бегущей строке</div></div><button class="btn btn-g" onclick="addTick()">+ Добавить</button></div>
+      <div id="tick-list"></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="pn" id="p-svc">
+      <div class="ph"><div><div class="pt">🛠 Услуги</div><div class="pd">Карточки услуг на сайте</div></div><button class="btn btn-g" onclick="addSvc()">+ Добавить</button></div>
+      <div id="svc-list"></div>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="pn" id="p-proc">
+      <div class="ph"><div><div class="pt">📋 Процесс</div><div class="pd">Шаги работы с клиентами</div></div><button class="btn btn-g" onclick="addProc()">+ Добавить</button></div>
+      <div id="proc-list"></div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="pn" id="p-port">
+      <div class="ph"><div><div class="pt">🖼 Портфолио</div><div class="pd">Проекты в галерее</div></div><button class="btn btn-g" onclick="addPort()">+ Добавить</button></div>
+      <div id="port-list"></div>
+    </div>
+
+    <!-- WHY -->
+    <div class="pn" id="p-why">
+      <div class="ph"><div><div class="pt">⭐ Почему мы</div><div class="pd">Преимущества компании</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">Описание</div></div><div class="fg"><label class="fl">Подзаголовок секции</label><textarea class="ft" id="why-d" style="min-height:60px" oninput="ls()"></textarea></div></div>
+      <div class="ec"><div class="ech"><div class="ect">Преимущества</div><button class="btn btn-sm btn-g" onclick="addWhy()">+ Добавить</button></div><div id="why-list"></div></div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="pn" id="p-team">
+      <div class="ph"><div><div class="pt">👥 Команда</div><div class="pd">Страница «О нас»</div></div><button class="btn btn-g" onclick="addTeam()">+ Добавить</button></div>
+      <div id="team-list"></div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="pn" id="p-price">
+      <div class="ph"><div><div class="pt">💰 Тарифы</div><div class="pd">Ценовые пакеты</div></div><button class="btn btn-g" onclick="addPrice()">+ Добавить</button></div>
+      <div id="price-list"></div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="pn" id="p-test">
+      <div class="ph"><div><div class="pt">💬 Отзывы</div><div class="pd">Отзывы клиентов</div></div><button class="btn btn-g" onclick="addTest()">+ Добавить</button></div>
+      <div id="test-list"></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="pn" id="p-faq">
+      <div class="ph"><div><div class="pt">❓ FAQ</div><div class="pd">Часто задаваемые вопросы</div></div><button class="btn btn-g" onclick="addFaq()">+ Добавить</button></div>
+      <div id="faq-list"></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="pn" id="p-con">
+      <div class="ph"><div><div class="pt">📞 Контакты</div><div class="pd">Контактная информация</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">📋 Реквизиты</div></div>
+        <div class="fr2"><div class="fg"><label class="fl">📞 Телефон (+992...)</label><input class="fi" id="c-ph" oninput="ls()"></div><div class="fg"><label class="fl">✈️ Telegram (@...)</label><input class="fi" id="c-tg" oninput="ls()"></div></div>
+        <div class="fr2"><div class="fg"><label class="fl">📧 Email</label><input class="fi" id="c-em" oninput="ls()"></div><div class="fg"><label class="fl">📍 Адрес</label><input class="fi" id="c-ad" oninput="ls()"></div></div>
+        <div class="fg"><label class="fl">🕐 Режим работы</label><input class="fi" id="c-wh" oninput="ls()" placeholder="Пн–Пт: 9:00–18:00, Сб: 10:00–15:00"></div>
+        <div class="fg"><label class="fl">Текст над контактами</label><textarea class="ft" id="c-st" style="min-height:58px" oninput="ls()"></textarea></div>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">📝 Форма заявки</div></div>
+        <div class="fr2"><div class="fg"><label class="fl">Заголовок формы</label><input class="fi" id="c-ft" oninput="ls()"></div><div class="fg"><label class="fl">Подзаголовок формы</label><input class="fi" id="c-fs" oninput="ls()"></div></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="pn" id="p-foot">
+      <div class="ph"><div><div class="pt">🦶 Футер</div><div class="pd">Нижняя часть всех страниц</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">Текст</div></div>
+        <div class="fg"><label class="fl">Описание под логотипом</label><textarea class="ft" id="f-d" oninput="ls()"></textarea></div>
+        <div class="fg"><label class="fl">Строка копирайта</label><input class="fi" id="f-c" oninput="ls()"></div>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">Соцсети</div><button class="btn btn-sm btn-g" onclick="addSoc()">+ Добавить</button></div><div id="soc-list"></div></div>
+    </div>
+
+    <!-- ══════ PAGE BUILDER ══════ -->
+    <div class="pn" id="p-pages">
+      <div class="ph">
+        <div><div class="pt">📄 Конструктор страниц</div><div class="pd">Создавайте новые страницы сайта с любым содержимым</div></div>
+        <button class="btn btn-g" onclick="newPage()">+ Новая страница</button>
+      </div>
+      <div class="ai">💡 Создайте страницу, настройте секции и нажмите <b>«Скачать HTML»</b> — получите готовый файл для загрузки на хостинг рядом с остальными страницами сайта.</div>
+      <div id="pages-list"></div>
+      <!-- PAGE EDITOR -->
+      <div id="page-editor" style="display:none">
+        <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid var(--bd)">
+          <button class="btn" onclick="closePE()">← Назад к списку</button>
+          <div style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:#fff;flex:1" id="pe-title-bar">Новая страница</div>
+          <button class="btn btn-ok" onclick="previewPage()">👁 Предпросмотр</button>
+          <button class="btn btn-g" onclick="downloadPage()">📥 Скачать HTML</button>
+          <button class="btn" onclick="savePage()">💾 Сохранить</button>
+        </div>
+        <!-- BASIC INFO -->
+        <div class="ec">
+          <div class="ech"><div class="ect">📋 Основные данные</div></div>
+          <div class="fr2">
+            <div class="fg"><label class="fl">Название страницы *</label><input class="fi" id="pe-title" placeholder="О компании" oninput="updateSlug()"></div>
+            <div class="fg"><label class="fl">URL-слаг (имя файла) *</label>
+              <div style="display:flex;align-items:center;gap:.5rem">
+                <input class="fi" id="pe-slug" placeholder="o-kompanii" style="flex:1" oninput="updateSlugPreview()">
+                <span id="pe-slug-preview" class="slug-preview">.html</span>
+              </div>
+            </div>
+          </div>
+          <div class="fg"><label class="fl">META описание (для SEO)</label><input class="fi" id="pe-meta" placeholder="Описание страницы для поисковиков..."></div>
+          <div class="fr2">
+            <div class="fg"><label class="fl">Название в навигации</label><input class="fi" id="pe-nav-label" placeholder="О нас"></div>
+            <div class="fg" style="display:flex;align-items:flex-end;padding-bottom:.2rem">
+              <label class="tog-w"><label class="tog"><input type="checkbox" id="pe-show-nav"><span class="tog-s"></span></label><span class="tog-l">Показывать в навигации сайта</span></label>
+            </div>
+          </div>
+        </div>
+        <!-- SECTIONS -->
+        <div class="ec">
+          <div class="ech">
+            <div class="ect">🧩 Секции страницы</div>
+            <div style="font-size:.76rem;color:var(--mu)">Перетаскивайте для изменения порядка</div>
+          </div>
+          <!-- ADD SECTION TYPES -->
+          <div style="margin-bottom:1rem">
+            <div style="font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin-bottom:.6rem">Добавить секцию:</div>
+            <div class="sec-type-grid">
+              <div class="sec-type-btn" onclick="addSection('hero')"><div class="stb-i">🦸</div><div class="stb-l">Hero баннер</div></div>
+              <div class="sec-type-btn" onclick="addSection('text')"><div class="stb-i">📝</div><div class="stb-l">Текстовый блок</div></div>
+              <div class="sec-type-btn" onclick="addSection('cards')"><div class="stb-i">🗂</div><div class="stb-l">Карточки</div></div>
+              <div class="sec-type-btn" onclick="addSection('cta')"><div class="stb-i">🎯</div><div class="stb-l">CTA баннер</div></div>
+              <div class="sec-type-btn" onclick="addSection('services')"><div class="stb-i">🛠</div><div class="stb-l">Услуги сайта</div></div>
+              <div class="sec-type-btn" onclick="addSection('portfolio')"><div class="stb-i">🖼</div><div class="stb-l">Портфолио</div></div>
+              <div class="sec-type-btn" onclick="addSection('testimonials')"><div class="stb-i">💬</div><div class="stb-l">Отзывы</div></div>
+              <div class="sec-type-btn" onclick="addSection('form')"><div class="stb-i">📋</div><div class="stb-l">Форма заявки</div></div>
+              <div class="sec-type-btn" onclick="addSection('divider')"><div class="stb-i">➖</div><div class="stb-l">Разделитель</div></div>
+            </div>
+          </div>
+          <div id="sections-list"><div style="color:var(--mu);font-size:.84rem;text-align:center;padding:1.5rem;border:1px dashed rgba(155,48,255,.2);border-radius:8px">Добавьте секции выше для построения страницы</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="pn" id="p-set">
+      <div class="ph"><div><div class="pt">⚙️ Настройки</div><div class="pd">Безопасность и параметры</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">🔐 Изменить пароль</div></div>
+        <div class="fr2"><div class="fg"><label class="fl">Текущий пароль</label><input class="fi" type="password" id="s-old" placeholder="••••••••"></div><div class="fg"><label class="fl">Новый пароль (мин. 6 символов)</label><input class="fi" type="password" id="s-new" placeholder="••••••••"></div></div>
+        <button class="btn btn-g" onclick="changePass()">🔐 Изменить</button>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">🔗 Страницы сайта</div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem">
+          <a href="index.html" target="_blank" class="btn">🏠 Главная</a>
+          <a href="uslugi.html" target="_blank" class="btn">🛠 Услуги</a>
+          <a href="portfolio.html" target="_blank" class="btn">🖼 Портфолио</a>
+          <a href="o-nas.html" target="_blank" class="btn">👥 О нас</a>
+          <a href="tseny.html" target="_blank" class="btn">💰 Цены</a>
+          <a href="kontakty.html" target="_blank" class="btn">📞 Контакты</a>
+        </div>
+      </div>
+      <div class="ec"><div class="ech"><div class="ect">🛠 Действия</div></div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-g" onclick="saveAll()">💾 Сохранить всё</button>
+          <button class="btn" onclick="doExport()">📤 Экспорт JSON</button>
+          <button class="btn btn-d" onclick="resetAll()">♻️ Сброс к умолчаниям</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKUP -->
+    <div class="pn" id="p-bak">
+      <div class="ph"><div><div class="pt">💾 Экспорт / Импорт</div><div class="pd">Резервные копии данных</div></div></div>
+      <div class="ec"><div class="ech"><div class="ect">📤 Экспорт</div></div><p style="color:var(--mu);font-size:.83rem;margin-bottom:1rem">Сохраните все данные в JSON файл.</p><button class="btn btn-g" onclick="doExport()">📥 Скачать резервную копию</button></div>
+      <div class="ec"><div class="ech"><div class="ect">📥 Импорт</div></div><p style="color:var(--mu);font-size:.83rem;margin-bottom:1rem">Загрузите JSON. <b style="color:var(--er)">Текущие данные будут заменены!</b></p>
+        <div class="dz" onclick="document.getElementById('imp2').click()" ondragover="this.classList.add('on');event.preventDefault()" ondragleave="this.classList.remove('on')" ondrop="handleDrop(event)">
+          <div style="font-size:2.5rem">📁</div><p>Нажмите или перетащите <b>.json</b></p>
+        </div>
+        <input type="file" id="imp2" accept=".json" style="display:none" onchange="doImport(this)">
+      </div>
+      <div class="ec"><div class="ech"><div class="ect" style="color:var(--er)">⚠️ Опасная зона</div></div><p style="color:var(--mu);font-size:.83rem;margin-bottom:1rem">Сбросить ВСЕ данные к умолчаниям. <b style="color:var(--er)">Необратимо!</b></p><button class="btn btn-d" onclick="resetAll()">♻️ Сбросить к умолчаниям</button></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+const ADM_KEY='rdz_admin';
+let D={};
+let currentPage=null; // page being edited
+let editingSections=[];
+
+/* ── AUTH ── */
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const creds=JSON.parse(localStorage.getItem(ADM_KEY)||'{"login":"admin","pass":"redizayn2025"}');
+  if(u===(creds.login||'admin')&&p===(creds.pass||'redizayn2025')){
+    sessionStorage.setItem('rdz_auth','1');
+    document.getElementById('login').classList.add('hide');
+    document.getElementById('app').classList.add('on');
+    document.getElementById('tbu').textContent=u;
+    boot();
+  }else{const e=document.getElementById('lerr');e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3000);}
+}
+function doLogout(){sessionStorage.removeItem('rdz_auth');location.reload();}
+function checkAuth(){
+  if(sessionStorage.getItem('rdz_auth')==='1'){
+    document.getElementById('login').classList.add('hide');
+    document.getElementById('app').classList.add('on');
+    boot();
+  }
+}
+
+/* ── BOOT ── */
+function boot(){D=getData();updCounts();drawDash();loadSubs();}
+
+function updCounts(){
+  sc('cnt-svc',(D.services||[]).length);sc('cnt-port',(D.portfolio||[]).length);
+  sc('cnt-price',(D.pricing||[]).length);sc('cnt-test',(D.testimonials||[]).length);
+  sc('cnt-pages',(getPages()).length);
+}
+
+function getPages(){try{return JSON.parse(localStorage.getItem(PAGES_KEY)||'[]');}catch(e){return[];}}
+function savePages(p){localStorage.setItem(PAGES_KEY,JSON.stringify(p));}
+
+/* ── ROUTING ── */
+function go(el){
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('ac'));el.classList.add('ac');
+  const pid=el.dataset.p;
+  document.querySelectorAll('.pn').forEach(p=>p.classList.remove('ac'));
+  document.getElementById(pid).classList.add('ac');
+  draw(pid);document.getElementById('ma').scrollTop=0;
+}
+function goTo(pid){const el=document.querySelector(`[data-p="${pid}"]`);if(el)go(el);}
+
+function draw(pid){
+  const m={'p-dash':drawDash,'p-sub':loadSubs,'p-hero':drawHero,'p-ticker':drawTicker,'p-svc':drawSvc,'p-proc':drawProc,'p-port':drawPort,'p-why':drawWhy,'p-team':drawTeam,'p-price':drawPrice,'p-test':drawTest,'p-faq':drawFaq,'p-con':drawCon,'p-foot':drawFoot,'p-pages':drawPages};
+  if(m[pid])m[pid]();
+}
+
+/* ── SAVE ── */
+function saveAll(){
+  collectAll();localStorage.setItem(KEY,JSON.stringify(D));flash();updCounts();
+}
+function flash(){const el=document.getElementById('sf');el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2500);}
+function ls(){collectAll();}
+
+function collectAll(){
+  if(!D.hero)D.hero={};
+  const hm={badge:'h-badge',line1:'h-l1',line2:'h-l2',line3:'h-l3',subtitle:'h-sub',btn1:'h-b1',btn2:'h-b2',stat1n:'h-s1n',stat1l:'h-s1l',stat2n:'h-s2n',stat2l:'h-s2l',stat3n:'h-s3n',stat3l:'h-s3l'};
+  for(const[k,id]of Object.entries(hm)){const el=document.getElementById(id);if(el)D.hero[k]=el.value;}
+  if(!D.contact)D.contact={};
+  const cm={phone:'c-ph',telegram:'c-tg',email:'c-em',address:'c-ad',workHours:'c-wh',subtitle:'c-st',formTitle:'c-ft',formSub:'c-fs'};
+  for(const[k,id]of Object.entries(cm)){const el=document.getElementById(id);if(el)D.contact[k]=el.value;}
+  if(!D.footer)D.footer={};
+  const fd=document.getElementById('f-d');if(fd)D.footer.desc=fd.value;
+  const fc=document.getElementById('f-c');if(fc)D.footer.copy=fc.value;
+  if(!D.why)D.why={};
+  const wd=document.getElementById('why-d');if(wd)D.why.desc=wd.value;
+}
+
+/* ── DASHBOARD ── */
+function drawDash(){
+  const subs=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]');
+  const newC=subs.filter(s=>s.status==='new').length;
+  sc('cnt-new',newC);
+  const stats=[{n:newC,l:'Новых заявок',r:newC>0},{n:subs.length,l:'Всего заявок'},{n:(D.services||[]).length,l:'Услуг'},{n:getPages().length,l:'Доп. страниц'}];
+  document.getElementById('dg').innerHTML=stats.map(s=>`<div class="dc${s.r?' alert':''}"><div class="dc-n${s.r?' red':''}">${s.n}</div><div class="dc-l">${s.l}</div></div>`).join('');
+  const ql=[{i:'📬',t:'Заявки',d:`${newC} новых`,p:'p-sub'},{i:'🦸',t:'Hero',d:'Заголовок, кнопки',p:'p-hero'},{i:'🛠',t:'Услуги',d:`${(D.services||[]).length} карточек`,p:'p-svc'},{i:'🖼',t:'Портфолио',d:`${(D.portfolio||[]).length} проектов`,p:'p-port'},{i:'💰',t:'Тарифы',d:`${(D.pricing||[]).length} пакета`,p:'p-price'},{i:'📄',t:'Конструктор',d:`${getPages().length} страниц`,p:'p-pages'}];
+  document.getElementById('qlg').innerHTML=ql.map(q=>`<div class="ql" onclick="goTo('${q.p}')"><span class="ql-i">${q.i}</span><div><div class="ql-t">${q.t}</div><div class="ql-d">${q.d}</div></div></div>`).join('');
+}
+
+/* ── SUBMISSIONS ── */
+let _sf='',_sq='',_stm=null;
+function loadSubs(){
+  const raw=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]');
+  const subs=raw.filter(s=>{
+    if(_sf&&s.status!==_sf)return false;
+    if(_sq){const q=_sq.toLowerCase();return s.name.toLowerCase().includes(q)||s.phone.includes(q)||(s.company||'').toLowerCase().includes(q);}
+    return true;
+  });
+  const newC=raw.filter(s=>s.status==='new').length;sc('cnt-new',newC);
+  const wrap=document.getElementById('sub-wrap');
+  if(!subs.length){wrap.innerHTML='<div class="sub-empty">📭 Заявок не найдено</div>';return;}
+  const sm={new:'🔴 Новая',read:'🟡 Прочитано',done:'🟢 Выполнено'};
+  wrap.innerHTML=`<div style="overflow-x:auto"><table class="sub-table">
+    <thead><tr><th>Клиент</th><th>Услуга</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th style="text-align:right">Действия</th></tr></thead>
+    <tbody>${subs.map(s=>`<tr>
+      <td><div class="sn">${e(s.name)}</div><div class="sp"><a href="tel:${e(s.phone)}" style="color:var(--p);text-decoration:none">${e(s.phone)}</a></div>${s.company?`<div class="sc-co">${e(s.company)}</div>`:''}</td>
+      <td>${s.service?`<div class="sv">${e(s.service)}</div>`:''}<div style="font-size:.72rem;color:var(--mu);margin-top:.2rem">${e(s.budget||'')}</div></td>
+      <td><div class="sm">${e(s.message)}</div></td>
+      <td><div class="sd">${fmtD(s.date)}</div></td>
+      <td><button class="ss ss-${s.status||'new'}" onclick="cycleS(${s.id})" title="Нажмите для смены">${sm[s.status||'new']||'🔴'}</button></td>
+      <td><div style="display:flex;gap:.3rem;justify-content:flex-end">
+        <a href="tel:${e(s.phone)}" class="btn btn-sm btn-ok" title="Позвонить">📞</a>
+        <a href="https://wa.me/${(s.phone||'').replace(/\D/g,'')}" target="_blank" class="btn btn-sm" title="WhatsApp">💬</a>
+        <button class="btn btn-sm btn-d" onclick="delSub(${s.id})" title="Удалить">🗑</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--bd)">
+    <span style="font-size:.76rem;color:var(--mu)">${subs.length} заявок · ${newC} новых</span>
+    <button class="btn btn-sm btn-d" onclick="if(confirm('Удалить ВСЕ заявки?')){localStorage.removeItem(SUBS_KEY);loadSubs();}">🗑 Очистить все</button>
+  </div>`;
+}
+function sflt(btn,f){document.querySelectorAll('.sf-btn').forEach(b=>b.classList.remove('ac'));btn.classList.add('ac');_sf=f;loadSubs();}
+function debS(q){clearTimeout(_stm);_stm=setTimeout(()=>{_sq=q;loadSubs();},300);}
+function cycleS(id){
+  const subs=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]');
+  const next={new:'read',read:'done',done:'new'};
+  const i=subs.findIndex(s=>s.id===id);
+  if(i>-1){subs[i].status=next[subs[i].status||'new']||'new';localStorage.setItem(SUBS_KEY,JSON.stringify(subs));loadSubs();}
+}
+function delSub(id){
+  if(!confirm('Удалить заявку?'))return;
+  const subs=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]').filter(s=>s.id!==id);
+  localStorage.setItem(SUBS_KEY,JSON.stringify(subs));loadSubs();
+}
+function fmtD(s){if(!s)return'—';try{const d=new Date(s);return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}catch(e){return s;}}
+
+/* ── HERO ── */
+function drawHero(){const h=D.hero||{};const hm={badge:'h-badge',line1:'h-l1',line2:'h-l2',line3:'h-l3',subtitle:'h-sub',btn1:'h-b1',btn2:'h-b2',stat1n:'h-s1n',stat1l:'h-s1l',stat2n:'h-s2n',stat2l:'h-s2l',stat3n:'h-s3n',stat3l:'h-s3l'};for(const[k,id]of Object.entries(hm)){sv(id,h[k]);}}
+
+/* ── TICKER ── */
+function drawTicker(){
+  const list=D.ticker||[];
+  document.getElementById('tick-list').innerHTML=list.length?list.map((t,i)=>`
+    <div class="li" draggable="true" ondragstart="ds(event,${i},'ticker')" ondragover="dv(event)" ondrop="dp(event,${i},'ticker')" ondragleave="dl(event)">
+      <div class="li-h"><span class="li-d">⠿</span>
+        <input style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd);color:#fff;font-family:'Exo 2',sans-serif;font-size:.86rem;outline:none;padding:.15rem 0" value="${e(t)}" oninput="D.ticker[${i}]=this.value">
+        <div class="li-a"><button class="btn btn-sm btn-d" onclick="rm('ticker',${i})">✕</button></div>
+      </div></div>`).join(''):'<p style="color:var(--mu);font-size:.82rem;text-align:center;padding:1rem">Нет элементов</p>';
+}
+function addTick(){D.ticker=D.ticker||[];D.ticker.push('Новый элемент');drawTicker();}
+
+/* ── SERVICES ── */
+function drawSvc(){
+  const list=D.services||[];
+  document.getElementById('svc-list').innerHTML=list.map((s,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'services')" ondragover="dv(event)" ondrop="dp(event,${i},'services')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span>${s.icon} ${e(s.title)}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('sb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('services',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="sb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Иконка</label><input class="fi" value="${e(s.icon)}" oninput="D.services[${i}].icon=this.value;drawSvc()"></div><div class="fg"><label class="fl">Название</label><input class="fi" value="${e(s.title)}" oninput="D.services[${i}].title=this.value;drawSvc()"></div></div>
+        <div class="fg"><label class="fl">Описание</label><textarea class="ft" oninput="D.services[${i}].desc=this.value">${e(s.desc)}</textarea></div>
+        <div class="fg"><label class="fl">Цена (например: аз 500 Сомонӣ)</label><input class="fi" value="${e(s.price||'')}" oninput="D.services[${i}].price=this.value"></div>
+        <div class="fg"><label class="fl">Что входит (каждый пункт — отдельная строка)</label><textarea class="ft" oninput="D.services[${i}].features=this.value.split('\n').filter(x=>x.trim())">${(s.features||[]).join('\n')}</textarea></div>
+        <div class="fg"><label class="fl">Теги (Enter)</label>
+          <div class="tag-w" onclick="this.querySelector('.tag-in').focus()">
+            ${(s.tags||[]).map((t,ti)=>`<span class="chip">${e(t)}<button onclick="D.services[${i}].tags.splice(${ti},1);drawSvc()">×</button></span>`).join('')}
+            <input class="tag-in" placeholder="Тег..." onkeydown="if(event.key==='Enter'&&this.value.trim()){D.services[${i}].tags=D.services[${i}].tags||[];D.services[${i}].tags.push(this.value.trim());this.value='';drawSvc();}">
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  updCounts();
+}
+function addSvc(){D.services=D.services||[];D.services.push({icon:'🌟',title:'Новая услуга',desc:'Описание',price:'По запросу',features:[],tags:[]});drawSvc();}
+
+/* ── PROCESS ── */
+function drawProc(){
+  const list=D.process||[];
+  document.getElementById('proc-list').innerHTML=list.map((p,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'process')" ondragover="dv(event)" ondrop="dp(event,${i},'process')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span><span style="color:var(--p);font-size:.8rem;margin-right:.3rem">0${i+1}</span>${e(p.title)}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('pb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('process',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="pb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Иконка</label><input class="fi" value="${e(p.icon||'')}" oninput="D.process[${i}].icon=this.value"></div><div class="fg"><label class="fl">Заголовок</label><input class="fi" value="${e(p.title)}" oninput="D.process[${i}].title=this.value;drawProc()"></div></div>
+        <div class="fg"><label class="fl">Описание</label><textarea class="ft" oninput="D.process[${i}].desc=this.value">${e(p.desc)}</textarea></div>
+      </div>
+    </div>`).join('');
+}
+function addProc(){D.process=D.process||[];D.process.push({icon:'📌',title:'Новый шаг',desc:'Описание шага'});drawProc();}
+
+/* ── PORTFOLIO ── */
+function drawPort(){
+  const list=D.portfolio||[];
+  document.getElementById('port-list').innerHTML=list.map((p,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'portfolio')" ondragover="dv(event)" ondrop="dp(event,${i},'portfolio')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${p.color};vertical-align:middle;margin-right:.4rem"></span>${e(p.name)}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('portb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('portfolio',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="portb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Категория</label><input class="fi" value="${e(p.category)}" oninput="D.portfolio[${i}].category=this.value"></div><div class="fg"><label class="fl">Название проекта</label><input class="fi" value="${e(p.name)}" oninput="D.portfolio[${i}].name=this.value;drawPort()"></div></div>
+        <div class="fr2"><div class="fg"><label class="fl">Описание (краткое)</label><input class="fi" value="${e(p.desc)}" oninput="D.portfolio[${i}].desc=this.value"></div><div class="fg"><label class="fl">Фильтр</label><input class="fi" value="${e(p.filter||p.category)}" oninput="D.portfolio[${i}].filter=this.value"></div></div>
+        <div class="fg"><label class="fl">Подробное описание (модал)</label><textarea class="ft" oninput="D.portfolio[${i}].details=this.value">${e(p.details||'')}</textarea></div>
+        <div class="fg"><label class="fl">CSS-градиент фона</label><input class="fi" value="${e(p.color)}" oninput="D.portfolio[${i}].color=this.value;drawPort()" placeholder="linear-gradient(135deg,#9b30ff,#3b00ff)"></div>
+        <div class="fg"><label class="tog-w"><label class="tog"><input type="checkbox" ${p.large?'checked':''} onchange="D.portfolio[${i}].large=this.checked"><span class="tog-s"></span></label><span class="tog-l">Широкая карточка (2 колонки)</span></label></div>
+      </div>
+    </div>`).join('');
+  updCounts();
+}
+function addPort(){D.portfolio=D.portfolio||[];D.portfolio.push({category:'Новый',name:'Новый проект',desc:'Описание',details:'Подробности проекта',color:'linear-gradient(135deg,#9b30ff,#3b00ff)',filter:'Другое',large:false});drawPort();}
+
+/* ── WHY ── */
+function drawWhy(){
+  sv('why-d',(D.why||{}).desc||'');
+  const feats=(D.why||{}).features||[];
+  document.getElementById('why-list').innerHTML=feats.map((f,i)=>`
+    <div class="li" draggable="true" ondragstart="ds(event,${i},'why-f')" ondragover="dv(event)" ondrop="dp(event,${i},'why-f')" ondragleave="dl(event)">
+      <div class="li-h"><span class="li-d">⠿</span><span style="font-size:1.2rem">${f.icon}</span><span class="li-n">${e(f.title)}</span>
+        <div class="li-a"><button class="btn btn-sm" onclick="tb('wfb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rmWhy(${i})">✕</button></div>
+      </div>
+      <div class="li-b" id="wfb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Иконка</label><input class="fi" value="${e(f.icon)}" oninput="D.why.features[${i}].icon=this.value;drawWhy()"></div><div class="fg"><label class="fl">Заголовок</label><input class="fi" value="${e(f.title)}" oninput="D.why.features[${i}].title=this.value;drawWhy()"></div></div>
+        <div class="fg"><label class="fl">Описание</label><textarea class="ft" style="min-height:58px" oninput="D.why.features[${i}].desc=this.value">${e(f.desc)}</textarea></div>
+      </div>
+    </div>`).join('');
+}
+function addWhy(){if(!D.why)D.why={desc:'',features:[]};D.why.features=D.why.features||[];D.why.features.push({icon:'🌟',title:'Новое преимущество',desc:'Описание'});drawWhy();}
+function rmWhy(i){D.why.features.splice(i,1);drawWhy();}
+
+/* ── TEAM ── */
+function drawTeam(){
+  const list=D.team||[];
+  document.getElementById('team-list').innerHTML=list.map((m,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'team')" ondragover="dv(event)" ondrop="dp(event,${i},'team')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span>${m.icon} ${e(m.name)}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('tmb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('team',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="tmb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Иконка</label><input class="fi" value="${e(m.icon)}" oninput="D.team[${i}].icon=this.value;drawTeam()"></div><div class="fg"><label class="fl">Имя</label><input class="fi" value="${e(m.name)}" oninput="D.team[${i}].name=this.value;drawTeam()"></div></div>
+        <div class="fg"><label class="fl">Должность</label><input class="fi" value="${e(m.role)}" oninput="D.team[${i}].role=this.value"></div>
+        <div class="fg"><label class="fl">Описание</label><textarea class="ft" style="min-height:58px" oninput="D.team[${i}].desc=this.value">${e(m.desc)}</textarea></div>
+      </div>
+    </div>`).join('');
+}
+function addTeam(){D.team=D.team||[];D.team.push({icon:'👤',name:'Новый сотрудник',role:'Должность',desc:'Описание'});drawTeam();}
+
+/* ── PRICING ── */
+function drawPrice(){
+  const list=D.pricing||[];
+  document.getElementById('price-list').innerHTML=list.map((p,i)=>`
+    <div class="ec">
+      <div class="ech"><div class="ect">${p.featured?'⭐ ':''}<b>${e(p.name)}</b><span style="color:var(--mu);font-size:.72rem;font-weight:400;margin-left:.4rem">${e(p.tier)}</span></div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('prcb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('pricing',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="prcb${i}">
+        <div class="fr2"><div class="fg"><label class="fl">Уровень</label><input class="fi" value="${e(p.tier)}" oninput="D.pricing[${i}].tier=this.value"></div><div class="fg"><label class="fl">Название</label><input class="fi" value="${e(p.name)}" oninput="D.pricing[${i}].name=this.value;drawPrice()"></div></div>
+        <div class="fg"><label class="fl">Описание</label><input class="fi" value="${e(p.desc)}" oninput="D.pricing[${i}].desc=this.value"></div>
+        <div class="fr2"><div class="fg"><label class="fl">Цена</label><input class="fi" value="${e(p.price)}" oninput="D.pricing[${i}].price=this.value"></div><div class="fg"><label class="fl">Единица (Сомонӣ / $)</label><input class="fi" value="${e(p.unit)}" oninput="D.pricing[${i}].unit=this.value"></div></div>
+        <div class="fg"><label class="fl">Подпись под ценой</label><input class="fi" value="${e(p.from)}" oninput="D.pricing[${i}].from=this.value"></div>
+        <div class="fg"><label class="fl">✅ Что включено (каждый пункт — новая строка)</label><textarea class="ft" oninput="D.pricing[${i}].features=this.value.split('\n').filter(x=>x.trim())">${(p.features||[]).join('\n')}</textarea></div>
+        <div class="fg"><label class="fl">❌ Не включено</label><textarea class="ft" style="min-height:58px" oninput="D.pricing[${i}].off=this.value.split('\n').filter(x=>x.trim())">${(p.off||[]).join('\n')}</textarea></div>
+        <div class="fr2" style="align-items:center">
+          <div class="fg"><label class="tog-w"><label class="tog"><input type="checkbox" ${p.featured?'checked':''} onchange="D.pricing[${i}].featured=this.checked;drawPrice()"><span class="tog-s"></span></label><span class="tog-l">Выделить как популярный</span></label></div>
+          <div class="fg"><label class="fl">Текст бейджа</label><input class="fi" value="${e(p.badge||'ПОПУЛЯРНЫЙ')}" oninput="D.pricing[${i}].badge=this.value"></div>
+        </div>
+      </div>
+    </div>`).join('');
+  updCounts();
+}
+function addPrice(){D.pricing=D.pricing||[];D.pricing.push({tier:'Новый',name:'Новый тариф',desc:'Описание',price:'аз 0',unit:'Сомонӣ',from:'',features:['Позиция 1'],off:[],featured:false,badge:''});drawPrice();}
+
+/* ── TESTIMONIALS ── */
+function drawTest(){
+  const list=D.testimonials||[];
+  document.getElementById('test-list').innerHTML=list.map((t,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'testimonials')" ondragover="dv(event)" ondrop="dp(event,${i},'testimonials')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--m),var(--b));display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;margin-right:.4rem">${e(t.initials)}</span>${e(t.name)}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('testb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('testimonials',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="testb${i}">
+        <div class="fg"><label class="fl">Текст отзыва</label><textarea class="ft" oninput="D.testimonials[${i}].text=this.value">${e(t.text)}</textarea></div>
+        <div class="fr2"><div class="fg"><label class="fl">Имя</label><input class="fi" value="${e(t.name)}" oninput="D.testimonials[${i}].name=this.value;drawTest()"></div><div class="fg"><label class="fl">Компания</label><input class="fi" value="${e(t.company)}" oninput="D.testimonials[${i}].company=this.value"></div></div>
+        <div class="fr2"><div class="fg"><label class="fl">Инициалы (аватар)</label><input class="fi" value="${e(t.initials)}" oninput="D.testimonials[${i}].initials=this.value" maxlength="3"></div>
+          <div class="fg"><label class="fl">Рейтинг</label><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star${(t.stars||5)>=n?' on':''}" onclick="D.testimonials[${i}].stars=${n};drawTest()">★</button>`).join('')}</div></div>
+        </div>
+      </div>
+    </div>`).join('');
+  updCounts();
+}
+function addTest(){D.testimonials=D.testimonials||[];D.testimonials.push({text:'Отличный результат!',name:'Клиент',company:'Компания',initials:'ИК',stars:5});drawTest();}
+
+/* ── FAQ ── */
+function drawFaq(){
+  const list=D.faq||[];
+  document.getElementById('faq-list').innerHTML=list.map((f,i)=>`
+    <div class="ec" draggable="true" ondragstart="ds(event,${i},'faq')" ondragover="dv(event)" ondrop="dp(event,${i},'faq')" ondragleave="dl(event)">
+      <div class="ech"><div class="ect"><span style="cursor:grab;color:var(--mu);margin-right:.3rem">⠿</span>${e(f.q.substring(0,55))}${f.q.length>55?'...':''}</div>
+        <div class="eca"><button class="btn btn-sm" onclick="tb('faqb${i}',this)">✏️ <span style="font-size:.65rem">▾</span></button><button class="btn btn-sm btn-d" onclick="rm('faq',${i})">🗑</button></div>
+      </div>
+      <div class="li-b" id="faqb${i}">
+        <div class="fg"><label class="fl">Вопрос</label><input class="fi" value="${e(f.q)}" oninput="D.faq[${i}].q=this.value;drawFaq()"></div>
+        <div class="fg"><label class="fl">Ответ</label><textarea class="ft" oninput="D.faq[${i}].a=this.value">${e(f.a)}</textarea></div>
+      </div>
+    </div>`).join('');
+}
+function addFaq(){D.faq=D.faq||[];D.faq.push({q:'Новый вопрос?',a:'Ответ на вопрос.'});drawFaq();}
+
+/* ── CONTACT ── */
+function drawCon(){
+  const c=D.contact||{};
+  sv('c-ph',c.phone);sv('c-tg',c.telegram);sv('c-em',c.email);sv('c-ad',c.address);sv('c-wh',c.workHours);sv('c-st',c.subtitle);sv('c-ft',c.formTitle);sv('c-fs',c.formSub);
+}
+
+/* ── FOOTER ── */
+function drawFoot(){
+  const f=D.footer||{};sv('f-d',f.desc);sv('f-c',f.copy);
+  const socials=f.socials||[];
+  document.getElementById('soc-list').innerHTML=socials.map((s,i)=>`
+    <div class="li" draggable="true" ondragstart="ds(event,${i},'footer-s')" ondragover="dv(event)" ondrop="dp(event,${i},'footer-s')" ondragleave="dl(event)">
+      <div class="li-h"><span class="li-d">⠿</span>
+        <input style="width:40px;background:transparent;border:none;color:#fff;font-size:1.2rem;text-align:center;outline:none" value="${e(s.icon)}" oninput="D.footer.socials[${i}].icon=this.value">
+        <input style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd);color:#fff;font-family:'Exo 2',sans-serif;font-size:.84rem;outline:none;padding:.15rem 0" value="${e(s.label)}" placeholder="Название" oninput="D.footer.socials[${i}].label=this.value">
+        <input style="flex:1.5;background:transparent;border:none;border-bottom:1px solid var(--bd);color:var(--mu);font-family:'Exo 2',sans-serif;font-size:.8rem;outline:none;padding:.15rem 0;margin-left:.5rem" value="${e(s.url)}" placeholder="URL" oninput="D.footer.socials[${i}].url=this.value">
+        <button class="btn btn-sm btn-d" style="margin-left:.5rem" onclick="D.footer.socials.splice(${i},1);drawFoot()">✕</button>
+      </div>
+    </div>`).join('');
+}
+function addSoc(){if(!D.footer)D.footer={};if(!D.footer.socials)D.footer.socials=[];D.footer.socials.push({icon:'🌐',label:'Новая ссылка',url:'#'});drawFoot();}
+
+/* ══════════════════════════════════════════
+   PAGE BUILDER
+══════════════════════════════════════════ */
+function drawPages(){
+  const pages=getPages();
+  const editor=document.getElementById('page-editor');
+  const list=document.getElementById('pages-list');
+  editor.style.display='none';list.style.display='block';
+  if(!pages.length){
+    list.innerHTML=`<div style="text-align:center;padding:3rem;border:1px dashed rgba(155,48,255,.2);border-radius:10px">
+      <div style="font-size:3rem;margin-bottom:1rem">📄</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:1.2rem;color:#fff;margin-bottom:.5rem">Страниц пока нет</div>
+      <p style="color:var(--mu);font-size:.85rem;margin-bottom:1.5rem">Создайте первую дополнительную страницу сайта</p>
+      <button class="btn btn-g" onclick="newPage()">+ Создать первую страницу</button>
+    </div>`;
+    return;
+  }
+  list.innerHTML=`<div class="page-cards">${pages.map((p,i)=>`
+    <div class="page-card">
+      <div class="pc-icon">📄</div>
+      <div class="pc-info">
+        <div class="pc-title">${e(p.title)} <span class="slug-preview">${e(p.slug)}.html</span></div>
+        <div class="pc-meta">${p.sections?p.sections.length:0} секций · Создана ${fmtD(p.created)}${p.showInNav?' · В навигации':''}</div>
+      </div>
+      <div class="pc-acts">
+        <button class="btn btn-sm" onclick="editPage(${i})">✏️ Редактировать</button>
+        <button class="btn btn-sm btn-ok" onclick="downloadPageById(${i})">📥 Скачать</button>
+        <button class="btn btn-sm btn-d" onclick="deletePage(${i})">🗑</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function newPage(){
+  currentPage={id:Date.now(),title:'Новая страница',slug:'new-page',metaDesc:'',navLabel:'',showInNav:false,sections:[],created:new Date().toISOString()};
+  editingSections=[];
+  openPE();
+}
+
+function editPage(idx){
+  const pages=getPages();
+  currentPage={...pages[idx]};
+  editingSections=JSON.parse(JSON.stringify(currentPage.sections||[]));
+  openPE();
+}
+
+function openPE(){
+  document.getElementById('pages-list').style.display='none';
+  document.getElementById('page-editor').style.display='block';
+  sv('pe-title',currentPage.title);
+  sv('pe-slug',currentPage.slug);
+  sv('pe-meta',currentPage.metaDesc||'');
+  sv('pe-nav-label',currentPage.navLabel||'');
+  const sn=document.getElementById('pe-show-nav');if(sn)sn.checked=!!currentPage.showInNav;
+  updateSlugPreview();
+  renderSections();
+  document.getElementById('pe-title-bar').textContent=currentPage.title||'Новая страница';
+  document.getElementById('ma').scrollTop=0;
+}
+
+function closePE(){
+  currentPage=null;editingSections=[];
+  document.getElementById('page-editor').style.display='none';
+  document.getElementById('pages-list').style.display='block';
+}
+
+function updateSlug(){
+  const t=document.getElementById('pe-title').value;
+  const slug=t.toLowerCase().replace(/[^a-zа-яё0-9\s]/gi,'').replace(/\s+/g,'-').replace(/[а-яё]/g,c=>{const m={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ы':'y','э':'e','ю':'yu','я':'ya','ё':'yo'};return m[c]||c;}).substring(0,50)||'page';
+  const sel=document.getElementById('pe-slug');if(sel)sel.value=slug;
+  updateSlugPreview();
+  document.getElementById('pe-title-bar').textContent=document.getElementById('pe-title').value||'Страница';
+}
+
+function updateSlugPreview(){
+  const slug=document.getElementById('pe-slug')?.value||'page';
+  const pr=document.getElementById('pe-slug-preview');if(pr)pr.textContent=slug+'.html';
+}
+
+/* SECTIONS */
+const secTypes={
+  hero:{icon:'🦸',label:'Hero баннер'},text:{icon:'📝',label:'Текстовый блок'},cards:{icon:'🗂',label:'Карточки'},
+  cta:{icon:'🎯',label:'CTA баннер'},services:{icon:'🛠',label:'Услуги сайта'},portfolio:{icon:'🖼',label:'Портфолио'},
+  testimonials:{icon:'💬',label:'Отзывы'},form:{icon:'📋',label:'Форма заявки'},divider:{icon:'➖',label:'Разделитель'},
+};
+
+function addSection(type){
+  const defaults={
+    hero:{type:'hero',label:'Наш раздел',line1:'Заголовок',line2:'страницы',subtitle:'Краткое описание раздела'},
+    text:{type:'text',title:'',content:'<p>Введите текст здесь. HTML разрешён.</p>'},
+    cards:{type:'cards',title:'Наши преимущества',label:'Раздел',subtitle:'',items:[{icon:'⭐',title:'Пункт 1',desc:'Описание первого пункта'},{icon:'💡',title:'Пункт 2',desc:'Описание второго пункта'},{icon:'🚀',title:'Пункт 3',desc:'Описание третьего пункта'}]},
+    cta:{type:'cta',title:'Готовы начать?',desc:'Оставьте заявку — обсудим ваш проект.',btnText:'Связаться с нами',btnHref:'kontakty.html'},
+    services:{type:'services'},portfolio:{type:'portfolio'},testimonials:{type:'testimonials'},
+    form:{type:'form',title:'Оставить заявку',subtitle:'Заполните форму — ответим в течение 30 минут'},
+    divider:{type:'divider'},
+  };
+  editingSections.push(defaults[type]||{type});
+  renderSections();
+}
+
+function renderSections(){
+  const list=document.getElementById('sections-list');if(!list)return;
+  if(!editingSections.length){
+    list.innerHTML='<div style="color:var(--mu);font-size:.84rem;text-align:center;padding:1.5rem;border:1px dashed rgba(155,48,255,.2);border-radius:8px">Добавьте секции выше для построения страницы</div>';
+    return;
+  }
+  list.innerHTML=editingSections.map((s,i)=>{
+    const st=secTypes[s.type]||{icon:'📌',label:s.type};
+    let fields='';
+    switch(s.type){
+      case 'hero': fields=`<div class="fr2"><div class="fg"><label class="fl">Лейбл (маленький)</label><input class="fi" value="${e(s.label||'')}" oninput="editingSections[${i}].label=this.value"></div><div class="fg"><label class="fl">Строка 1 (большая)</label><input class="fi" value="${e(s.line1||'')}" oninput="editingSections[${i}].line1=this.value"></div></div><div class="fr2"><div class="fg"><label class="fl">Строка 2 (цветная)</label><input class="fi" value="${e(s.line2||'')}" oninput="editingSections[${i}].line2=this.value"></div><div class="fg"><label class="fl">Подзаголовок</label><input class="fi" value="${e(s.subtitle||'')}" oninput="editingSections[${i}].subtitle=this.value"></div></div>`; break;
+      case 'text': fields=`<div class="fg"><label class="fl">Заголовок (необязательно)</label><input class="fi" value="${e(s.title||'')}" oninput="editingSections[${i}].title=this.value"></div><div class="fg"><label class="fl">Содержимое (HTML разрешён)</label><textarea class="ft" style="min-height:120px" oninput="editingSections[${i}].content=this.value">${e(s.content||'')}</textarea></div>`; break;
+      case 'cards': fields=`<div class="fr2"><div class="fg"><label class="fl">Лейбл</label><input class="fi" value="${e(s.label||'')}" oninput="editingSections[${i}].label=this.value"></div><div class="fg"><label class="fl">Заголовок</label><input class="fi" value="${e(s.title||'')}" oninput="editingSections[${i}].title=this.value"></div></div>${(s.items||[]).map((it,j)=>`<div class="li" style="margin-bottom:.4rem"><div class="li-h"><input style="width:35px;background:transparent;border:none;font-size:1.2rem;outline:none" value="${e(it.icon||'📌')}" oninput="editingSections[${i}].items[${j}].icon=this.value"><input style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd);color:#fff;font-family:'Exo 2',sans-serif;font-size:.84rem;outline:none;padding:.15rem .4rem;margin:0 .3rem" value="${e(it.title||'')}" placeholder="Заголовок" oninput="editingSections[${i}].items[${j}].title=this.value"><input style="flex:1.5;background:transparent;border:none;border-bottom:1px solid var(--bd);color:var(--mu);font-family:'Exo 2',sans-serif;font-size:.8rem;outline:none;padding:.15rem .4rem" value="${e(it.desc||'')}" placeholder="Описание" oninput="editingSections[${i}].items[${j}].desc=this.value"><button class="btn btn-sm btn-d" onclick="editingSections[${i}].items.splice(${j},1);renderSections()">✕</button></div></div>`).join('')}<button class="btn btn-sm" style="margin-top:.3rem" onclick="editingSections[${i}].items=editingSections[${i}].items||[];editingSections[${i}].items.push({icon:'📌',title:'Новый пункт',desc:'Описание'});renderSections()">+ Добавить карточку</button>`; break;
+      case 'cta': fields=`<div class="fr2"><div class="fg"><label class="fl">Заголовок</label><input class="fi" value="${e(s.title||'')}" oninput="editingSections[${i}].title=this.value"></div><div class="fg"><label class="fl">Описание</label><input class="fi" value="${e(s.desc||'')}" oninput="editingSections[${i}].desc=this.value"></div></div><div class="fr2"><div class="fg"><label class="fl">Текст кнопки</label><input class="fi" value="${e(s.btnText||'Связаться')}" oninput="editingSections[${i}].btnText=this.value"></div><div class="fg"><label class="fl">Ссылка кнопки</label><input class="fi" value="${e(s.btnHref||'kontakty.html')}" oninput="editingSections[${i}].btnHref=this.value"></div></div>`; break;
+      case 'form': fields=`<div class="fr2"><div class="fg"><label class="fl">Заголовок формы</label><input class="fi" value="${e(s.title||'Оставить заявку')}" oninput="editingSections[${i}].title=this.value"></div><div class="fg"><label class="fl">Подзаголовок</label><input class="fi" value="${e(s.subtitle||'')}" oninput="editingSections[${i}].subtitle=this.value"></div></div>`; break;
+      case 'services': case 'portfolio': case 'testimonials': case 'divider': fields=`<div style="color:var(--mu);font-size:.82rem;padding:.5rem">Содержимое этой секции берётся автоматически из данных сайта.</div>`; break;
+    }
+    return `<div class="sec-builder" draggable="true" ondragstart="dsSec(event,${i})" ondragover="dvSec(event)" ondrop="dpSec(event,${i})" ondragleave="dlSec(event)">
+      <div class="sec-hd" onclick="this.nextElementSibling.classList.toggle('open')">
+        <span class="li-d">⠿</span><span class="sec-ico">${st.icon}</span>
+        <span class="sec-type">${st.label}</span>
+        <span style="font-size:.72rem;color:var(--mu)">Секция ${i+1}</span>
+        <div class="sec-acts">
+          ${i>0?`<button class="btn btn-sm" onclick="event.stopPropagation();editingSections.splice(${i-1},0,editingSections.splice(${i},1)[0]);renderSections()">↑</button>`:''}
+          ${i<editingSections.length-1?`<button class="btn btn-sm" onclick="event.stopPropagation();editingSections.splice(${i+1},0,editingSections.splice(${i},1)[0]);renderSections()">↓</button>`:''}
+          <button class="btn btn-sm btn-d" onclick="event.stopPropagation();if(confirm('Удалить секцию?')){editingSections.splice(${i},1);renderSections();}">🗑</button>
+        </div>
+      </div>
+      ${fields?`<div class="sec-bd">${fields}</div>`:''}
+    </div>`;}).join('');
+}
+
+let _dsi=null;
+function dsSec(ev,i){_dsi=i;ev.currentTarget.classList.add('dragging');}
+function dvSec(ev){ev.preventDefault();ev.currentTarget.classList.add('drag-over');}
+function dlSec(ev){ev.currentTarget.classList.remove('drag-over');}
+function dpSec(ev,to){ev.preventDefault();document.querySelectorAll('.dragging,.drag-over').forEach(el=>el.classList.remove('dragging','drag-over'));if(_dsi===null||_dsi===to){_dsi=null;return;}const moved=editingSections.splice(_dsi,1)[0];editingSections.splice(to,0,moved);_dsi=null;renderSections();}
+
+function savePage(){
+  if(!currentPage)return;
+  const title=document.getElementById('pe-title')?.value.trim();
+  const slug=document.getElementById('pe-slug')?.value.trim().replace(/[^a-z0-9\-_]/gi,'');
+  if(!title||!slug){alert('Укажите название и слаг страницы');return;}
+  currentPage.title=title;currentPage.slug=slug;
+  currentPage.metaDesc=document.getElementById('pe-meta')?.value||'';
+  currentPage.navLabel=document.getElementById('pe-nav-label')?.value||'';
+  currentPage.showInNav=document.getElementById('pe-show-nav')?.checked||false;
+  currentPage.sections=JSON.parse(JSON.stringify(editingSections));
+  currentPage.updated=new Date().toISOString();
+  const pages=getPages();
+  const idx=pages.findIndex(p=>p.id===currentPage.id);
+  if(idx>-1)pages[idx]=currentPage;else pages.push(currentPage);
+  savePages(pages);updCounts();flash();
+  alert('✅ Страница сохранена!\nДля публикации нажмите «Скачать HTML» и загрузите файл на хостинг.');
+}
+
+function previewPage(){
+  if(!currentPage)return;
+  currentPage.sections=JSON.parse(JSON.stringify(editingSections));
+  currentPage.title=document.getElementById('pe-title')?.value||currentPage.title;
+  currentPage.slug=document.getElementById('pe-slug')?.value||currentPage.slug;
+  currentPage.metaDesc=document.getElementById('pe-meta')?.value||'';
+  const html=generatePageHTML(currentPage);
+  const blob=new Blob([html],{type:'text/html'});
+  window.open(URL.createObjectURL(blob),'_blank');
+}
+
+function downloadPage(){
+  if(!currentPage)return;
+  currentPage.sections=JSON.parse(JSON.stringify(editingSections));
+  currentPage.title=document.getElementById('pe-title')?.value||currentPage.title;
+  currentPage.slug=document.getElementById('pe-slug')?.value||currentPage.slug;
+  currentPage.metaDesc=document.getElementById('pe-meta')?.value||'';
+  const html=generatePageHTML(currentPage);
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(currentPage.slug||'page')+'.html';a.click();
+  toast('📥 Загрузите файл '+currentPage.slug+'.html на хостинг рядом с остальными страницами','ok');
+}
+
+function downloadPageById(idx){
+  const pages=getPages();const p=pages[idx];if(!p)return;
+  const html=generatePageHTML(p);
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(p.slug||'page')+'.html';a.click();
+}
+
+function deletePage(idx){
+  if(!confirm('Удалить страницу?'))return;
+  const pages=getPages();pages.splice(idx,1);savePages(pages);drawPages();updCounts();
+}
+
+/* ── SETTINGS ── */
+function changePass(){
+  const o=document.getElementById('s-old').value,n=document.getElementById('s-new').value;
+  if(!o||!n||n.length<6){alert('Введите текущий и новый пароль (мин. 6 символов)');return;}
+  const creds=JSON.parse(localStorage.getItem(ADM_KEY)||'{}');
+  if((creds.pass||'redizayn2025')!==o){alert('❌ Неверный текущий пароль');return;}
+  creds.pass=n;localStorage.setItem(ADM_KEY,JSON.stringify(creds));
+  alert('✅ Пароль изменён!');document.getElementById('s-old').value='';document.getElementById('s-new').value='';
+}
+
+/* ── DRAG & DROP (content sections) ── */
+let _di=null,_dk=null;
+function ds(ev,i,k){_di=i;_dk=k;ev.currentTarget.classList.add('dragging');}
+function dv(ev){ev.preventDefault();ev.currentTarget.classList.add('drag-over');}
+function dl(ev){ev.currentTarget.classList.remove('drag-over');}
+function dp(ev,to,k){
+  ev.preventDefault();
+  document.querySelectorAll('.dragging,.drag-over').forEach(el=>el.classList.remove('dragging','drag-over'));
+  if(_dk!==k||_di===null||_di===to){_di=null;return;}
+  const arr=k==='footer-s'?D.footer.socials:k==='why-f'?D.why.features:D[k];
+  if(!arr){_di=null;return;}
+  arr.splice(to,0,arr.splice(_di,1)[0]);_di=null;_dk=null;
+  const m={services:'p-svc',process:'p-proc',portfolio:'p-port',pricing:'p-price',testimonials:'p-test',ticker:'p-ticker',team:'p-team',faq:'p-faq'};
+  if(k==='footer-s')drawFoot();else if(k==='why-f')drawWhy();else draw(m[k]||'p-dash');
+}
+
+/* ── REMOVE ── */
+function rm(k,i){
+  if(!confirm('Удалить этот элемент?'))return;
+  D[k].splice(i,1);
+  const m={services:'p-svc',process:'p-proc',portfolio:'p-port',pricing:'p-price',testimonials:'p-test',ticker:'p-ticker',team:'p-team',faq:'p-faq'};
+  draw(m[k]||'p-dash');updCounts();
+}
+
+/* ── TOGGLE ── */
+function tb(id,btn){
+  const el=document.getElementById(id);if(!el)return;
+  el.classList.toggle('open');
+  const arr=btn?btn.querySelectorAll('span'):[];
+  if(arr[arr.length-1])arr[arr.length-1].style.transform=el.classList.contains('open')?'rotate(180deg)':'';
+}
+
+/* ── EXPORT / IMPORT ── */
+function doExport(){
+  collectAll();
+  const data={content:D,pages:getPages(),subs:JSON.parse(localStorage.getItem(SUBS_KEY)||'[]')};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rdz-full-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+function doImport(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const parsed=JSON.parse(ev.target.result);
+      if(!confirm('Загрузить данные? Текущие будут заменены.'))return;
+      if(parsed.content){D=parsed.content;localStorage.setItem(KEY,JSON.stringify(D));}
+      else{D=parsed;localStorage.setItem(KEY,JSON.stringify(D));}
+      if(parsed.pages)savePages(parsed.pages);
+      if(parsed.subs)localStorage.setItem(SUBS_KEY,JSON.stringify(parsed.subs));
+      boot();alert('✅ Данные импортированы!');
+    }catch(e){alert('❌ Файл повреждён: '+e.message);}
+    input.value='';
+  };
+  r.readAsText(file);
+}
+function handleDrop(ev){ev.preventDefault();ev.currentTarget.classList.remove('on');const f=ev.dataTransfer.files[0];if(!f||!f.name.endsWith('.json'))return alert('Нужен .json файл');doImport({files:[f]});}
+function resetAll(){if(!confirm('⚠️ Сбросить ВСЕ данные? Необратимо!'))return;localStorage.removeItem(KEY);D=getData();boot();alert('✅ Данные сброшены!');}
+
+/* ── HELPERS ── */
+function sv(id,v){const el=document.getElementById(id);if(el)el.value=v||'';}
+function sc(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
+function e(s){if(!s&&s!==0)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtD(s){if(!s)return'—';try{const d=new Date(s);return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});}catch(e){return s;}}
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown',ev=>{
+  if((ev.ctrlKey||ev.metaKey)&&ev.key==='s'){ev.preventDefault();saveAll();}
+  if(ev.key==='Escape')document.querySelectorAll('.li-b.open,.sec-bd.open').forEach(el=>el.classList.remove('open'));
+});
+
+/* ── INIT ── */
+checkAuth();
+</script>
+</body>
+</html>

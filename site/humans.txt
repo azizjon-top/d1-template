@@ -1,0 +1,18 @@
+/* TEAM */
+  Studio: ReDIzayn Tajikistan
+  Site: https://redizayn.tj
+  Location: Dushanbe, Tajikistan
+  Contact: info@redizayn.tj
+
+/* SITE */
+  Last update: 2025
+  Language: Russian (ru-RU)
+  Doctype: HTML5
+  IDE: Visual Studio Code
+
+/* TECH STACK */
+  HTML5, CSS3 (Custom Properties)
+  Vanilla JavaScript (ES6+)
+  Google Fonts (Exo 2, Oswald)
+  Service Worker for offline support
+  localStorage CMS

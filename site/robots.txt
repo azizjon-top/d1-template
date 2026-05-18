@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════
+#  ReDIzayn Tajikistan — robots.txt
+# ═══════════════════════════════════════════
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /api/
+Disallow: /*.json$
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+User-agent: SemrushBot
+Disallow: /
+User-agent: MJ12bot
+Disallow: /
+User-agent: DotBot
+Disallow: /
+
+# Allow good bots
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: YandexBot
+Allow: /
+
+Sitemap: https://redizayn.tj/sitemap.xml
