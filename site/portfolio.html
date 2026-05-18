@@ -72,6 +72,8 @@
 .pcnt{margin-left:.4rem;background:rgba(155,48,255,.15);color:var(--p);font-size:.62rem;font-weight:700;padding:.05rem .4rem;border-radius:10px;}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:12px;overflow:hidden;background:rgba(155,48,255,.06);}
 .pitem{background:var(--dk);aspect-ratio:4/3;position:relative;overflow:hidden;}
+.pitem::after{content:'';position:absolute;inset:0;border:2px solid transparent;transition:border-color .3s;z-index:3;pointer-events:none;}
+.pitem:hover::after{border-color:rgba(155,48,255,.5);}
 .pitem.lg{grid-column:span 2;}
 .pbg{position:absolute;inset:0;opacity:.15;transition:opacity .4s;}.pitem:hover .pbg{opacity:.3;}
 .pin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;z-index:1;background:linear-gradient(to top,rgba(5,5,8,.85) 0%,transparent 60%);opacity:0;transition:opacity .35s;}
@@ -87,7 +89,7 @@
 </head>
 <body>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button><div id="toasts"></div>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button><div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div><div class="mob-ov" id="mob-ov"></div><div class="mob" id="mob"></div><nav id="nav"></nav>
 <div class="page-hero"><div class="ph-grid"></div><div class="ph-glow pg1"></div><div class="ph-glow pg2"></div>

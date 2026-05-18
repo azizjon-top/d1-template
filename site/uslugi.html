@@ -67,9 +67,8 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .svc-cards{display:flex;flex-direction:column;gap:2px;background:rgba(155,48,255,.08);border-radius:12px;overflow:hidden;}
-.svc-full{background:var(--dk2);padding:2.5rem;display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start;transition:background .3s;position:relative;}
-.svc-full::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--m),var(--b));transform:scaleY(0);transform-origin:top;transition:transform .4s;}
-.svc-full:hover{background:rgba(155,48,255,.05);}.svc-full:hover::before{transform:scaleY(1);}
+.svc-full{background:var(--dk2);padding:2.5rem;display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start;border-left:3px solid transparent;transition:background .3s,border-color .3s,filter .3s;}
+.svc-full:hover{background:rgba(155,48,255,.06);border-left-color:var(--m);filter:drop-shadow(2px 0 12px rgba(155,48,255,.15));}
 .svc-left{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;}
 .svc-ico{font-size:3rem;}.svc-tit{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;}
 .svc-price{font-family:'Oswald',sans-serif;font-size:1.1rem;background:linear-gradient(90deg,var(--m),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;}
@@ -91,7 +90,7 @@
 </head>
 <body>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button><div id="toasts"></div>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button><div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div><div class="mob-ov" id="mob-ov"></div><div class="mob" id="mob"></div><nav id="nav"></nav>
 <div class="page-hero"><div class="ph-grid"></div><div class="ph-glow pg1"></div><div class="ph-glow pg2"></div>

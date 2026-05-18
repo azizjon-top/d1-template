@@ -66,11 +66,15 @@
 
 <link rel="stylesheet" href="style.css">
 <style>
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(155,48,255,.08);border-radius:14px;overflow:hidden;}
-.pc{background:var(--dk2);padding:2.5rem 2rem;position:relative;transition:transform .3s;}
-.pc.feat{background:linear-gradient(160deg,rgba(155,48,255,.15),rgba(59,0,255,.1));}
+@keyframes featGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(155,48,255,.3); }
+  50% { box-shadow: 0 0 40px rgba(204,0,255,.5), 0 0 60px rgba(155,48,255,.2); }
+}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(155,48,255,.06);border-radius:16px;overflow:visible;padding:8px;}
+.pc{border-radius:12px;background:var(--dk2);padding:2.5rem 2rem;position:relative;transition:transform .3s cubic-bezier(.4,0,.2,1),filter .3s;}
+.pc.feat{background:linear-gradient(160deg,rgba(155,48,255,.18),rgba(59,0,255,.12));border:1px solid rgba(155,48,255,.3);animation:featGlow 3s ease-in-out infinite;}
 .pc.feat::before{content:attr(data-badge);position:absolute;top:1.5rem;right:1.5rem;background:linear-gradient(135deg,var(--m),var(--b));color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:.28rem .7rem;border-radius:3px;}
-.pc:hover{transform:translateY(-5px);}
+.pc:hover{transform:translateY(-6px);filter:drop-shadow(0 12px 28px rgba(155,48,255,.3));}
 .pc-tier{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p);margin-bottom:1rem;}
 .pc-name{font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
 .pc-desc{color:var(--mu);font-size:.84rem;margin-bottom:1.8rem;line-height:1.5;}
@@ -112,7 +116,7 @@
 </head>
 <body>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button><div id="toasts"></div>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button><div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div><div class="mob-ov" id="mob-ov"></div><div class="mob" id="mob"></div><nav id="nav"></nav>
 <div class="page-hero"><div class="ph-grid"></div><div class="ph-glow pg1"></div><div class="ph-glow pg2"></div>

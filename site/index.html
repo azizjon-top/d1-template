@@ -92,16 +92,16 @@ h1.ht{font-family:'Oswald',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight
 .hst-item:nth-child(2){border-color:var(--p);}
 .hst-item:nth-child(3){border-color:var(--y);}
 .hst-item:nth-child(4){border-color:var(--go);}
-.hst-n{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1;}
+.hst-n{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;background:linear-gradient(135deg,#fff,var(--tx));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-variant-numeric:tabular-nums;}
 .hst-l{font-size:.7rem;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-top:.15rem;}
 .scl{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--mu);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;animation:fuUp 1s 1s ease both;z-index:2;}
 .scl-l{width:1px;height:50px;background:linear-gradient(var(--p),transparent);animation:sclA 1.5s ease-in-out infinite;}
 @keyframes sclA{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes fuUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;background:rgba(155,48,255,.1);border:1px solid rgba(155,48,255,.1);border-radius:12px;overflow:hidden;}
-.svc-card{background:var(--dk2);padding:1.8rem;transition:all .4s;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;background:rgba(155,48,255,.08);border:1px solid rgba(155,48,255,.1);border-radius:16px;overflow:visible;padding:8px;}
+.svc-card{border-radius:10px;background:var(--dk2);padding:1.8rem;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;display:flex;flex-direction:column;}
 .svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(155,48,255,.06),rgba(59,0,255,.04));opacity:0;transition:opacity .4s;}
-.svc-card:hover::before{opacity:1;}.svc-card:hover{transform:translateY(-3px);}
+.svc-card:hover::before{opacity:1;}.svc-card:hover{transform:translateY(-4px);background:rgba(155,48,255,.08);filter:drop-shadow(0 8px 20px rgba(155,48,255,.25));}
 .svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--m),var(--b));transform:scaleX(0);transition:transform .4s;}
 .svc-card:hover::after{transform:scaleX(1);}
 .svc-ico{font-size:2.2rem;margin-bottom:.9rem;}.svc-tit{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:.6rem;color:#fff;}
@@ -146,7 +146,7 @@ h1.ht{font-family:'Oswald',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight
 <body>
 <div id="prog"></div>
 <div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button>
 <div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div>

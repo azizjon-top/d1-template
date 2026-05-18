@@ -97,7 +97,7 @@
 </head>
 <body>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button><div id="toasts"></div>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button><div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div><div class="mob-ov" id="mob-ov"></div><div class="mob" id="mob"></div><nav id="nav"></nav>
 <div class="page-hero"><div class="ph-grid"></div><div class="ph-glow pg1"></div><div class="ph-glow pg2"></div>
@@ -151,7 +151,7 @@
         </div>
         <div class="fg"><label class="fl">Описание задачи *</label><textarea class="fta" id="f-msg" rows="4" placeholder="Опишите проект, сроки, особые пожелания..."></textarea><div class="fmsg" id="fm-msg">Опишите задачу</div></div>
         <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem">
-          <input type="checkbox" id="f-agree" style="width:16px;height:16px;accent-color:var(--p)">
+          <input type="checkbox" id="f-agree" style="width:20px;height:20px;accent-color:var(--p);cursor:pointer">
           <label for="f-agree" style="font-size:.78rem;color:var(--mu)">Согласен с <a href="#" onclick="showPrivacy();return false" style="color:var(--p)">политикой конфиденциальности</a></label>
         </div>
         <button class="fsub" id="fsub" onclick="submitForm()"><span>🚀</span><span>Отправить заявку</span></button>
@@ -232,6 +232,13 @@ function render(){
   if(sg)sg.innerHTML=(foot.socials||[]).map(s=>`<a href="${s.url||'#'}" class="sc rv" target="_blank" rel="noopener"><div class="si">${s.icon}</div><div class="sl">${s.label}</div></a>`).join('');
 
   if(preSvc||prePkg)setTimeout(()=>{document.getElementById('form-area')?.scrollIntoView({behavior:'smooth',block:'center'});},500);
+
+  // Bug 4 fix: clear errors while typing
+  ['f-name','f-phone','f-msg'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('input',()=>{el.classList.remove('err');const m=document.getElementById('fm-'+id.replace('f-',''));if(m)m.classList.remove('show');});
+  });
+
   initReveal();
 }
 

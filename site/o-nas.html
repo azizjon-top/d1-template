@@ -74,12 +74,12 @@
 .tl-tit{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:.4rem;}
 .tl-des{color:var(--mu);font-size:.86rem;line-height:1.65;}
 .team-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
-.tc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.8rem 1.2rem;text-align:center;transition:all .3s;}
-.tc:hover{border-color:rgba(155,48,255,.3);transform:translateY(-4px);}
-.tc-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--m),var(--b));display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;box-shadow:0 0 20px rgba(155,48,255,.3);}
-.tc-nm{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
-.tc-rl{font-size:.74rem;color:var(--p);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem;}
-.tc-ds{color:var(--mu);font-size:.8rem;line-height:1.55;}
+.tmc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.8rem 1.2rem;text-align:center;transition:all .3s;}
+.tmc:hover{border-color:rgba(155,48,255,.3);transform:translateY(-4px);}
+.tmc-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--m),var(--b));display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;box-shadow:0 0 20px rgba(155,48,255,.3);}
+.tmc-nm{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
+.tmc-rl{font-size:.74rem;color:var(--p);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem;}
+.tmc-ds{color:var(--mu);font-size:.8rem;line-height:1.55;}
 .val-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
 .vc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1.8rem;transition:all .3s;}
 .vc:hover{border-color:rgba(155,48,255,.3);background:rgba(155,48,255,.04);}
@@ -95,7 +95,7 @@
 </head>
 <body>
 <div id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="cur-ring"></div>
-<button id="btt" onclick="scrollTop()">↑</button><div id="toasts"></div>
+<button id="btt" onclick="scrollTop()" aria-label="Наверх">↑</button><div id="toasts"></div>
 <div id="modal" onclick="if(this===event.target)closeModal()"><div class="mbox" id="mbox"><button class="mcls" onclick="closeModal()">✕</button><div id="mbody"></div></div></div>
 <div id="fw"></div><div class="mob-ov" id="mob-ov"></div><div class="mob" id="mob"></div><nav id="nav"></nav>
 <div class="page-hero"><div class="ph-grid"></div><div class="ph-glow pg1"></div><div class="ph-glow pg2"></div>
@@ -139,7 +139,7 @@ function render(){
     .map(s=>`<div><div class="nb-n" data-target="${s.n}" data-suffix="${s.s}">${s.n}${s.s}</div><div class="nb-l">${s.l}</div></div>`).join('');
   const team=getArr('team');
   const tg=document.getElementById('team-grid');
-  if(tg) tg.innerHTML=team.map((m,i)=>`<div class="tc rv rv${i%4}"><div class="tc-av">${m.icon}</div><div class="tc-nm">${m.name}</div><div class="tc-rl">${m.role}</div><p class="tc-ds">${m.desc}</p></div>`).join('');
+  if(tg) tg.innerHTML=team.map((m,i)=>`<div class="tmc rv rv${i%4}"><div class="tmc-av">${m.icon}</div><div class="tmc-nm">${m.name}</div><div class="tmc-rl">${m.role}</div><p class="tmc-ds">${m.desc}</p></div>`).join('');
   const vals=[{i:'🎯',t:'Результат',d:'Работаем на ваш бизнес-результат, а не просто создаём картинки.'},{i:'🤝',t:'Честность',d:'Прозрачная смета, честные сроки, никаких скрытых платежей.'},{i:'⚡',t:'Скорость',d:'Ценим ваше время. Первые концепции — за 24 часа.'},{i:'💎',t:'Качество',d:'Профессиональные материалы и оборудование.'},{i:'🔄',t:'Гибкость',d:'Правки без ограничений и доп. оплаты.'},{i:'❤️',t:'Забота',d:'Персональный подход к каждому проекту.'}];
   const vg=document.getElementById('val-grid');
   if(vg) vg.innerHTML=vals.map((v,i)=>`<div class="vc rv rv${i%4}"><div class="vi">${v.i}</div><div class="vt">${v.t}</div><p class="vd">${v.d}</p></div>`).join('');
